@@ -17,6 +17,9 @@
       --accent-2: #38bdf8;
       --accent-3: #a78bfa;
       --warn: #fbbf24;
+      --red: #f87171;
+      --green: #22c55e;
+      --blue: #3b82f6;
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
     [data-theme="light"] {
@@ -31,6 +34,9 @@
       --accent-2: #0284c7;
       --accent-3: #7c3aed;
       --warn: #d97706;
+      --red: #dc2626;
+      --green: #16a34a;
+      --blue: #2563eb;
       --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,6 +49,13 @@
     }
     a { color: var(--accent-2); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(148, 163, 184, 0.14);
+    }
 
     /* Hero */
     .hero {
@@ -56,7 +69,7 @@
         var(--bg-soft);
       border-bottom: 1px solid var(--border);
     }
-    .container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 16px; }
     .hero-top {
       display: flex;
       flex-wrap: wrap;
@@ -91,7 +104,7 @@
     }
     .btn:hover { background: var(--card-hover); border-color: var(--accent-2); }
     h1 { font-size: clamp(24px, 4vw, 34px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
-    .subtitle { color: var(--muted); font-size: 14px; max-width: 680px; }
+    .subtitle { color: var(--muted); font-size: 14px; max-width: 720px; }
 
     .kpi-grid {
       display: grid;
@@ -159,6 +172,49 @@
       border: 1px solid var(--border);
       font-size: 13px;
     }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    /* Transit banner */
+    .transit-banner {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .transit-banner strong { color: var(--accent-2); }
+
+    /* Transit table */
+    .tbl-wrap { overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 600px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 700; background: var(--bg-soft); }
+    tr:hover td { background: rgba(148, 163, 184, 0.06); }
+    .line-pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      margin-right: 3px;
+    }
+    .l-green { background: #16a34a; }
+    .l-red { background: #dc2626; }
+    .l-blue { background: #2563eb; }
+    .l-ferry { background: #0891b2; }
+    .l-tram { background: #64748b; }
+    .l-express { background: #d97706; }
 
     /* Progress checklist */
     .progress-bar-bg {
@@ -171,7 +227,7 @@
     }
     .progress-bar-fill {
       height: 100%;
-      width: 85%;
+      width: 92%;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
       border-radius: 999px;
     }
@@ -344,14 +400,14 @@
   <header class="hero">
     <div class="container">
       <div class="hero-top">
-        <span class="pill-tag">✨ 2027/3/5（五）– 3/15（一）· 雙人定案版 V4</span>
+        <span class="pill-tag">✨ 2027/3/5（五）– 3/15（一）· 雙人定案版 V4（全住宿完成）</span>
         <div class="hero-actions">
           <button class="btn" onclick="toggleTheme()" id="theme-btn">☀️ 淺色模式</button>
           <button class="btn" onclick="window.print()">🖨️ 列印 / 存 PDF</button>
         </div>
       </div>
       <h1>北極圈極光 × 斯德哥爾摩深度之旅</h1>
-      <p class="subtitle">11 天 8 夜全大眾運輸・不自駕路線：阿比斯庫新月極光 → 挪威納爾維克峽灣 → 基律納 ICEHOTEL 冰旅館 → 斯德哥爾摩 3.5 天神級麵包店與文化慢遊。</p>
+      <p class="subtitle">11 天 8 夜全大眾運輸・不自駕路線：阿比斯庫新月極光 → 挪威納爾維克峽灣 → 基律納 ICEHOTEL 冰旅館 → 斯德哥爾摩北歐之光飯店 3 晚與神級麵包店慢遊。</p>
 
       <div class="kpi-grid">
         <div class="kpi">
@@ -366,20 +422,20 @@
         </div>
         <div class="kpi">
           <div class="kpi-label">核心預訂進度</div>
-          <div class="kpi-val">11 / 13 項</div>
-          <div class="kpi-sub">機票/夜車/極光/冰旅館全鎖定</div>
+          <div class="kpi-val">12 / 13 項</div>
+          <div class="kpi-sub">機票 / 火車 / 全程住宿 100% 鎖定</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label">3 月季節彩蛋</div>
-          <div class="kpi-val">5 間神級麵包店</div>
-          <div class="kpi-sub">限定 Semla 最後販售週</div>
+          <div class="kpi-label">市區限定彩蛋</div>
+          <div class="kpi-val">5 間麵包店＋生蠔</div>
+          <div class="kpi-sub">限定 Semla ＋ 10 SEK 生蠔</div>
         </div>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Section 1: Flights & Interactive Map -->
+    <!-- Section 1: Flights & Nordic Route Map -->
     <section>
       <div class="sec-head">
         <h2>✈️ 航班與全程路線圖</h2>
@@ -410,11 +466,9 @@
                 <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399"/>
               </marker>
             </defs>
-            <!-- Arctic Box -->
             <rect x="35" y="14" width="385" height="98" rx="12" fill="rgba(52,211,153,0.06)" stroke="rgba(52,211,153,0.35)" stroke-dasharray="4 4"/>
             <text x="50" y="32" fill="#34d399" font-size="12" font-weight="700">北極圈極光帶（3/7–3/11 · 4 晚極光機會）</text>
 
-            <!-- Paths -->
             <path d="M 690 185 L 605 185" fill="none" stroke="#a78bfa" stroke-width="2.2" stroke-dasharray="5 3"/>
             <text x="648" y="176" text-anchor="middle" fill="var(--muted)" font-size="12">高鐵 1.5h</text>
 
@@ -439,7 +493,6 @@
             <path d="M 358 86 Q 350 140 302 172" fill="none" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#m-air)"/>
             <text x="382" y="138" text-anchor="start" fill="#38bdf8" font-size="12" font-weight="600">3/11 飛 1h40m</text>
 
-            <!-- Interactive Nodes -->
             <g id="svg-nodes"></g>
           </svg>
         </div>
@@ -448,11 +501,182 @@
       </div>
     </section>
 
-    <!-- Section 2: Booking Progress -->
+    <!-- Section 2: Interactive Stockholm City Transit Map -->
     <section>
       <div class="sec-head">
-        <h2>📋 預訂進度總表（11 / 13 已完成）</h2>
-        <span class="sec-note">黃色框為僅剩待辦項目</span>
+        <h2>🚇 斯德哥爾摩市區交通＆景點互動地圖</h2>
+        <span class="sec-note">以 Nordic Light Hotel 為核心 · 點擊任一地標看搭車路線與站數</span>
+      </div>
+
+      <div class="card">
+        <div class="transit-banner">
+          <strong>🏨 基地：Nordic Light Hotel（Vasaplan 7）✅</strong> — 出 <code>Arlanda Express</code> 機場快線走 <strong>1 分鐘</strong>即達大門，走 <strong>2 分鐘</strong>進 <code>T-Centralen</code>（紅/綠/藍三線交會）。<br />
+          <strong>🎫 SL 72 小時票（SEK 360）最佳啟用時間</strong>：<strong>3/11（四）約 18:45</strong> 於 SL App 啟用 → 效期一路到 <strong>3/14（日）18:45</strong>，直接全包 3/11 晚＋3/12＋3/13＋3/14 地鐵、7 號輕軌、公車與 82 號渡輪！
+        </div>
+
+        <div class="tabs" id="sthlm-tabs">
+          <button class="tab active" onclick="filterSthlm('all', this)">全部地標</button>
+          <button class="tab" onclick="filterSthlm('d11', this)">3/11 抵達+老城</button>
+          <button class="tab" onclick="filterSthlm('d12', this)">3/12 渡輪+瓦薩</button>
+          <button class="tab" onclick="filterSthlm('d13', this)">3/13 麵包+洞穴地鐵</button>
+          <button class="tab" onclick="filterSthlm('d14', this)">3/14 市政廳+機場</button>
+        </div>
+
+        <div class="legend-row">
+          <span class="legend-item"><span class="dot" style="background:#22c55e"></span>地鐵綠線 T17/18/19</span>
+          <span class="legend-item"><span class="dot" style="background:#ef4444"></span>地鐵紅線 T13/14</span>
+          <span class="legend-item"><span class="dot" style="background:#3b82f6"></span>地鐵藍線 T10/11</span>
+          <span class="legend-item"><span class="dot" style="background:#06b6d4"></span>SL 82 號渡輪 (免費)</span>
+          <span class="legend-item"><span class="dot" style="background:#94a3b8"></span>Tram 7 輕軌 / 步行</span>
+        </div>
+
+        <div class="map-wrap">
+          <svg viewBox="0 0 780 390" style="width:100%;min-width:600px;height:auto;display:block;background:var(--bg-soft);border-radius:12px;border:1px solid var(--border)" role="img" aria-label="斯德哥爾摩市區交通互動地圖">
+            <!-- Water hint -->
+            <path d="M 0 215 Q 200 198 370 220 T 780 205 L 780 245 Q 520 260 360 242 T 0 250 Z" fill="rgba(56,189,248,0.08)"/>
+            <text x="695" y="232" fill="rgba(56,189,248,0.45)" font-size="11" font-weight="600">Saltsjön 海灣</text>
+
+            <!-- Blue Line T11: Solna -> Radhuset -> T-Centralen -->
+            <path d="M 105 70 L 215 155 L 365 175" fill="none" stroke="#3b82f6" stroke-width="3.2" stroke-linecap="round"/>
+
+            <!-- Green Line T17/18/19: St Eriksplan -> Hotorget -> T-Centralen -> Gamla Stan -> Slussen -> Medborgarplatsen -->
+            <path d="M 245 65 L 355 110 L 365 175 L 375 245 L 405 292 L 475 348" fill="none" stroke="#22c55e" stroke-width="3.2" stroke-linecap="round"/>
+
+            <!-- Red Line T13/14: Stadion -> T-Centralen -> Gamla Stan -> Slussen -> Zinkensdamm -->
+            <path d="M 555 72 L 470 128 L 365 175 L 375 245 L 405 292 L 220 335" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round" stroke-dasharray="none"/>
+
+            <!-- Ferry 82: Slussen -> Djurgarden (Vasa) -->
+            <path d="M 405 292 Q 555 280 655 225" fill="none" stroke="#06b6d4" stroke-width="2.8" stroke-dasharray="6 4"/>
+            <text x="545" y="274" fill="#06b6d4" font-size="11" font-weight="700">SL 82 渡輪 8 分</text>
+
+            <!-- Tram 7: Vasa -> Ostermalms Saluhall -> T-Centralen -->
+            <path d="M 655 225 Q 600 165 545 155 L 365 175" fill="none" stroke="#94a3b8" stroke-width="2.4" stroke-dasharray="4 3"/>
+            <text x="615" y="160" fill="var(--muted)" font-size="11">Tram 7 輕軌</text>
+
+            <!-- Walk: Hotel -> Stadshuset -->
+            <path d="M 365 175 L 250 225" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="3 3"/>
+            <text x="292" y="195" fill="#a78bfa" font-size="10.5">步行 8 分</text>
+
+            <!-- Walk: Zinkensdamm -> Monteliusvagen -> Fotografiska -> Pelikan -->
+            <path d="M 220 335 L 315 298 L 575 312 L 475 348" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="3 3"/>
+
+            <!-- Arlanda Express badge -->
+            <rect x="18" y="158" width="128" height="28" rx="6" fill="rgba(217,119,6,0.18)" stroke="rgba(251,191,36,0.5)"/>
+            <text x="82" y="176" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">✈️ ARN 快線 18分 →</text>
+
+            <g id="sthlm-nodes"></g>
+          </svg>
+        </div>
+
+        <div id="sthlm-detail" class="map-detail"></div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>移動區段</th>
+                <th>搭乘方式與方向</th>
+                <th>站數 / 時間</th>
+                <th>下車步行</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>3/11</strong></td>
+                <td>ARN T5 → Nordic Light Hotel</td>
+                <td><span class="line-pill l-express">Arlanda Express</span> 南出口</td>
+                <td>直達 18 分</td>
+                <td><strong>1 分鐘</strong></td>
+              </tr>
+              <tr>
+                <td><strong>3/11</strong></td>
+                <td>飯店 → 老城 Tradition 晚餐</td>
+                <td><span class="line-pill l-red">紅</span><span class="line-pill l-green">綠</span> 南向 → <code>Gamla Stan</code></td>
+                <td>1 站 / 2 分</td>
+                <td>6 分鐘</td>
+              </tr>
+              <tr>
+                <td><strong>3/12</strong></td>
+                <td>飯店 → Skeppsbro 麵包＋渡輪</td>
+                <td><span class="line-pill l-red">紅</span><span class="line-pill l-green">綠</span> 南向 → <code>Slussen</code></td>
+                <td>2 站 / 4 分</td>
+                <td>4 分鐘</td>
+              </tr>
+              <tr>
+                <td><strong>3/12</strong></td>
+                <td>Slussen → 瓦薩沉船博物館</td>
+                <td><span class="line-pill l-ferry">SL 82 渡輪</span> 往 Allmänna gränd</td>
+                <td>直達 8 分</td>
+                <td>10 分（或 Tram 7 一站）</td>
+              </tr>
+              <tr>
+                <td><strong>3/12</strong></td>
+                <td>瓦薩博物館 → Östermalms 市場</td>
+                <td><span class="line-pill l-tram">Tram 7</span> 往 T-Centralen → <code>Nybroplan</code></td>
+                <td>3 站 / 6 分</td>
+                <td>5 分鐘</td>
+              </tr>
+              <tr>
+                <td><strong>3/12</strong></td>
+                <td>飯店 → Meatballs 肉丸晚餐</td>
+                <td><span class="line-pill l-green">綠線</span> 南向 → <code>Medborgarplatsen</code></td>
+                <td>3 站 / 6 分</td>
+                <td>5 分鐘</td>
+              </tr>
+              <tr>
+                <td><strong>3/13</strong></td>
+                <td>飯店 → Lillebrors 冠軍麵包</td>
+                <td><span class="line-pill l-green">綠線</span> 北向 → <code>S:t Eriksplan</code></td>
+                <td>4 站 / 7 分</td>
+                <td>3 分鐘</td>
+              </tr>
+              <tr>
+                <td><strong>3/13</strong></td>
+                <td>洞穴藝術地鐵（不出站拍完）</td>
+                <td><span class="line-pill l-blue">藍 T11</span> Rådhuset(1站)→Solna(5站) ＋ <span class="line-pill l-red">紅 T14</span> Stadion(2站)</td>
+                <td>約 50 分</td>
+                <td>免出站</td>
+              </tr>
+              <tr>
+                <td><strong>3/13</strong></td>
+                <td>Stadion → Svedjan 麵包店</td>
+                <td><span class="line-pill l-red">紅 T14</span> 南向直達 <code>Zinkensdamm</code></td>
+                <td>6 站 / 12 分</td>
+                <td>2 分鐘</td>
+              </tr>
+              <tr>
+                <td><strong>3/13</strong></td>
+                <td>Pelikan 晚餐 → 回飯店</td>
+                <td><span class="line-pill l-green">綠線</span> <code>Skanstull</code> / <code>Medborgarplatsen</code> 北向回 T-Centralen</td>
+                <td>3–4 站 / 7 分</td>
+                <td>2 分鐘</td>
+              </tr>
+              <tr>
+                <td><strong>3/14</strong></td>
+                <td>飯店 → 斯德哥爾摩市政廳</td>
+                <td>沿水岸步行（免搭車）</td>
+                <td>步行</td>
+                <td><strong>8 分鐘</strong></td>
+              </tr>
+              <tr>
+                <td><strong>3/14</strong></td>
+                <td>飯店領行李 → ARN T5 返台</td>
+                <td><span class="line-pill l-express">Arlanda Express</span>（14:30 出發）</td>
+                <td>直達 18 分</td>
+                <td>15:00 抵機場</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Booking Progress -->
+    <section>
+      <div class="sec-head">
+        <h2>📋 預訂進度總表（12 / 13 已完成）</h2>
+        <span class="sec-note">機票、火車、全程 8 晚住宿已 100% 搞定！</span>
       </div>
       <div class="card">
         <div class="progress-bar-bg"><div class="progress-bar-fill"></div></div>
@@ -464,13 +688,13 @@
           <div class="chk-item"><span class="chk-icon">✅</span><div><div class="chk-title">3/9 峽灣火車＋Narvik Hotel Wivel</div><div class="chk-sub">10:37 Abisko Östra → 12:43 Narvik · 雙人房含早餐</div></div></div>
           <div class="chk-item"><span class="chk-icon">✅</span><div><div class="chk-title">3/10 SJ 93 火車＋ICEHOTEL 冰旅館</div><div class="chk-sub">14:48 Narvik → 17:48 Kiruna · 冰房＋餐廳 Ice Menu</div></div></div>
           <div class="chk-item"><span class="chk-icon">✅</span><div><div class="chk-title">3/11 內陸機 Norwegian（KRN → ARN）</div><div class="chk-sub">15:40 Kiruna → 17:20 Stockholm T5（含 23kg）</div></div></div>
-          <div class="chk-item pending"><span class="chk-icon">⏳</span><div><div class="chk-title">3/11–3/14 斯德哥爾摩 3 晚住宿</div><div class="chk-sub">中央車站周邊（建議選「到店付款」現場刷 CUBE 3%–3.3%）</div></div></div>
-          <div class="chk-item pending"><span class="chk-icon">⏳</span><div><div class="chk-title">收尾預約（接駁車 / 餐廳 / 高鐵）</div><div class="chk-sub">3/8 深夜回房車 · ICEHOTEL 接駁 · 斯德哥爾摩餐廳 · 2/4 搶 3/5 高鐵早鳥</div></div></div>
+          <div class="chk-item"><span class="chk-icon">✅</span><div><div class="chk-title">3/11–3/14 斯德哥爾摩：Nordic Light Hotel</div><div class="chk-sub">高級雙人房（特大雙人床、含早餐、不可退款、刷國泰卡）</div></div></div>
+          <div class="chk-item pending"><span class="chk-icon">⏳</span><div><div class="chk-title">最後收尾預約（接駁車 / 餐廳 / 高鐵）</div><div class="chk-sub">3/8 深夜回房車 · ICEHOTEL 接駁 · 斯德哥爾摩餐廳 · 2/4 搶 3/5 高鐵早鳥</div></div></div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Day-by-Day Itinerary -->
+    <!-- Section 4: Day-by-Day Itinerary -->
     <section>
       <div class="sec-head">
         <h2>🗓️ 11 天逐日行程明細</h2>
@@ -505,8 +729,8 @@
           <ul class="day-list">
             <li><strong>10:00</strong> 抵 ARN（TK1793）→ 搭 Arlanda Express（18 分鐘，2 人買 Duo 票）進中央車站寄放行李。</li>
             <li><strong>🥐 麵包店 #1：Vete-Katten</strong>（中央車站走 5 分鐘）吃肉桂捲＋3 月限定 <strong>Semla</strong> 調時差。</li>
-            <li>午餐吃 <strong>Kajsas Fisk</strong> 經典瑞典魚湯（乾草市場地下美食街）→ 下午散步老城區（Gamla Stan）。</li>
-            <li><strong>16:30</strong> 中央車站超市（ICA/Coop）補齊火車晚餐、飲水與零食 → <strong>18:12 搭 SJ Train 94 夜車</strong>（驗票時一併出示 3/7 補段票）。</li>
+            <li>走 4 分鐘至 <strong>Kajsas Fisk</strong>（Hötorget 地下美食街）吃經典瑞典魚湯 → 沿皇后大街步行 12 分鐘逛老城區（Gamla Stan）。</li>
+            <li><strong>16:30</strong> 中央車站超市（ICA/Coop）補齊火車晚餐與零食 → <strong>18:12 搭 SJ Train 94 夜車</strong>（驗票時一併出示 3/7 補段票）。</li>
           </ul>
           <div class="day-meta"><span><strong>住宿：</strong>SJ Train 94 臥鋪包廂 ✅</span></div>
         </article>
@@ -518,7 +742,7 @@
           </div>
           <ul class="day-list">
             <li><strong>10:43</strong> 抵達 <code>Abisko Turiststation</code>，零距離至 STF 寄放行李。</li>
-            <li>午後走 <strong>Abisko Canyon（冰凍峽谷步道）</strong>＋<strong>托爾納湖（Lake Torneträsk）</strong>白天踩點，15:00 入住補眠。</li>
+            <li>午後走 <strong>Abisko Canyon（冰凍峽谷步道）</strong>＋<strong>托爾納湖（Lake Torneträsk）</strong>白天踩點，15:00 入住補眠＋免費使用館內桑拿。</li>
             <li>晚間看 <code>Yr.no</code> 雲圖與 <code>SpaceWeatherLive</code>（盯 Bz &lt; -5 nT），步行至托爾納湖畔免費追光。</li>
           </ul>
           <div class="day-meta">
@@ -533,7 +757,7 @@
             <span class="badge-aurora">🌌 極光夜 #2（新月）</span>
           </div>
           <ul class="day-list">
-            <li>上午睡飽吃 STF 早餐 → 11:00 退房，搭 5 分鐘車搬行李至 <code>Abisko Östra</code> 村莊 <strong>Winterday Hostel</strong>（⚠️ 務必先拿房門鑰匙/深夜密碼＋租床單被套）。</li>
+            <li>上午睡飽吃 STF 早餐 → 11:00 退房，搭 5 分鐘車搬行李至 <code>Abisko Östra</code> 村莊 <strong>Winterday Hostel</strong>（⚠️ 務必於 17:30 前先拿房門鑰匙/深夜密碼＋租床單被套）。</li>
             <li><strong>14:00–16:00</strong> 參加 <strong>abisko.net 狗拉雪橇</strong>（房客免費借整套極地防寒衣靴，就在飯店旁超順路）。</li>
             <li><strong>17:30</strong> 至 STF 櫃檯集合，搭纜車上 <strong>Aurora Sky Station</strong> 享四道式極光晚餐＋新月觀測至 ~01:00，下山搭預約好的 5 分鐘回程車回房。</li>
           </ul>
@@ -566,28 +790,30 @@
           </div>
           <ul class="day-list">
             <li>上午享用 Wivel 精品現做早餐 → 參觀 <strong>Narvik 戰爭博物館</strong> → 港邊海鮮午餐。</li>
-            <li><strong>14:48</strong> 搭 <strong>SJ Train 93</strong> 直達 <strong>Kiruna（17:48 抵）</strong> → 搭 ICEHOTEL 官方接駁車約 18:15 抵 Jukkasjärvi Check-in（剛好對上 18:00 冰房開放入住！）。</li>
+            <li><strong>14:48</strong> 搭 <strong>SJ Train 93</strong> 直達 <strong>Kiruna（17:48 抵）</strong> → 搭 ICEHOTEL 官方接駁車約 18:15 抵 Jukkasjärvi Check-in。</li>
             <li>晚間逛 <strong>ICEBAR</strong> 冰杯調酒 → 享用 <strong>ICEHOTEL Restaurant（Ice Menu 冰盤四道式）</strong> → 托爾納河畔散步賞極光 → 入睡 -5°C 冰房。</li>
           </ul>
           <div class="day-meta">
             <span><strong>住宿：</strong>ICEHOTEL 冰房 ✅</span>
-            <span><strong>餐廳：</strong>已訂位（已註記 Ice Menu）✅</span>
+            <span><strong>餐廳：</strong>Table Reservation Dinner（已註記 Ice Menu）✅</span>
           </div>
         </article>
 
         <article class="day-card" data-cat="arctic stockholm transit">
           <div class="day-head">
-            <div class="day-title"><span class="day-date">Day 7 · 3/11（四）</span>ICEHOTEL 藝術冰套房 → 飛回斯德哥爾摩</div>
-            <span class="badge-city">進駐斯德哥爾摩</span>
+            <div class="day-title"><span class="day-date">Day 7 · 3/11（四）</span>ICEHOTEL 藝術冰套房 → 飛回斯德哥爾摩 → 10 SEK 生蠔</div>
+            <span class="badge-city">進駐北歐之光</span>
           </div>
           <ul class="day-list">
             <li>上午熱越橘汁叫床＋桑拿＋早餐 → <strong>10:00–12:00</strong> 白天參觀所有 <strong>ICEHOTEL 365 藝術冰雕套房</strong>。</li>
             <li>搭官方接駁車至 Kiruna 機場（KRN）→ <strong>15:40 搭 Norwegian</strong> 直飛 <strong>斯德哥爾摩 ARN T5（17:20 抵）</strong>。</li>
-            <li>搭 Arlanda Express 進中央車站 Check-in（連住 3 晚）；晚餐推薦老城區 <strong>Tradition</strong> 道地瑞典菜。</li>
+            <li>搭 <strong>Arlanda Express</strong>（18 分鐘）抵中央車站，出站<strong>走 1 分鐘</strong> Check-in <strong>Nordic Light Hotel</strong>（約 18:15）。</li>
+            <li><strong>🦪 限定彩蛋</strong>：放完行李下樓飯店大廳酒吧 <strong>Lykke</strong> 搶週四 16:00–19:00 <strong>10 SEK 生蠔</strong>（趕不上明天週五還有一次！）。</li>
+            <li>約 18:45 啟用 <strong>SL App 72 小時票</strong>，從 <code>T-Centralen</code> 搭紅/綠線南向 <strong>1 站</strong>至 <code>Gamla Stan</code>（2 分鐘＋走 6 分鐘）吃老城 <strong>Tradition</strong> 道地瑞典菜。</li>
           </ul>
           <div class="day-meta">
-            <span><strong>航班：</strong>Norwegian 15:40（含 23kg）✅</span>
-            <span><strong>住宿：</strong>斯德哥爾摩中央車站周邊 第 1 晚 ⏳</span>
+            <span><strong>航班：</strong>Norwegian 直飛（含 23kg）✅</span>
+            <span><strong>住宿：</strong>Nordic Light Hotel 第 1 晚（特大雙人床含早）✅</span>
           </div>
         </article>
 
@@ -597,26 +823,26 @@
             <span class="badge-city">斯德哥爾摩 Day 1</span>
           </div>
           <ul class="day-list">
-            <li>啟用 <strong>SL App 72 小時券（SEK 360）</strong>，地鐵、輕軌、公車與 82 號渡輪一路用到 3/14 下午。</li>
-            <li><strong>🥐 麵包店 #2：Skeppsbro Bageri</strong>（Slussen 渡輪碼頭旁）買有機豆蔻捲 → 搭 <strong>SL 82 號渡輪</strong>（免費！）至動物園島參觀 <strong>瓦薩沉船博物館（Vasa Museum）</strong>。</li>
-            <li>下午搭 <strong>7 號輕軌電車</strong>逛百年紅磚美食市場 <strong>Östermalms Saluhall</strong>（吃開放式蝦仁三明治）＋皇后大街 / NK 百貨逛街。</li>
-            <li>晚餐推薦 <strong>Meatballs for the People</strong> 手工瑞典肉丸（建議提前線上訂位）。</li>
+            <li>飯店早餐後走 2 分進 <code>T-Centralen</code>，搭<strong>紅/綠線南向 2 站</strong>至 <code>Slussen</code>（4 分鐘），走 4 分鐘到 <strong>🥐 麵包店 #2：Skeppsbro Bageri</strong> 買有機豆蔻捲。</li>
+            <li>於 <code>Slussen</code> 碼頭搭 <strong>SL 82 號渡輪</strong>（SL 票免費，航程 8 分鐘）至動物園島 → 步行 10 分鐘（或 Tram 7 一站）參觀 <strong>瓦薩沉船博物館（Vasa Museum）</strong>。</li>
+            <li>搭 <strong>Tram 7 輕軌（往 T-Centralen）3 站</strong>至 <code>Nybroplan</code>（6 分鐘），走 5 分鐘逛百年紅磚市場 <strong>Östermalms Saluhall</strong> → 步行逛 NK 百貨 / 皇后大街 → 走 8 分鐘回飯店放東西（順便 16:00–19:00 補吃 <strong>10 SEK 生蠔</strong>！）。</li>
+            <li>晚餐：<code>T-Centralen</code> 搭<strong>綠線南向 3 站</strong>至 <code>Medborgarplatsen</code>（6 分鐘＋走 5 分鐘）吃 <strong>Meatballs for the People</strong> 手工瑞典肉丸。</li>
           </ul>
-          <div class="day-meta"><span><strong>住宿：</strong>斯德哥爾摩中央車站周邊 第 2 晚 ⏳</span></div>
+          <div class="day-meta"><span><strong>住宿：</strong>Nordic Light Hotel 第 2 晚 ✅</span></div>
         </article>
 
         <article class="day-card" data-cat="stockholm">
           <div class="day-head">
-            <div class="day-title"><span class="day-date">Day 9 · 3/13（六）</span>雙冠軍麵包店朝聖 ＋ 洞穴地鐵 ＋ Södermalm 文青區</div>
+            <div class="day-title"><span class="day-date">Day 9 · 3/13（六）</span>雙冠軍麵包店 ＋ 洞穴地鐵 ＋ Södermalm 懸崖日落</div>
             <span class="badge-city">斯德哥爾摩 Day 2</span>
           </div>
           <ul class="day-list">
-            <li><strong>🥐 麵包店 #3：Lillebrors Bageri</strong>（綠線 S:t Eriksplan 走 3 分，建議 09:30 前到）：全城第一肉桂捲/豆蔻捲/Semla。</li>
-            <li>搭地鐵不出閘門一次打卡 <strong>洞穴藝術地鐵站</strong>：<code>T-Centralen</code>、<code>Stadion</code>、<code>Solna Centrum</code>、<code>Rådhuset</code>。</li>
-            <li>下午逛 <strong>Södermalm 文青設計區</strong>＋<strong>🥐 麵包店 #4：Svedjan Bageri</strong> → 傍晚走 <strong>Monteliusvägen 懸崖步道</strong>看老城日落 → <strong>Fotografiska 攝影美術館</strong>。</li>
-            <li>晚餐推薦百年啤酒館 <strong>Pelikan</strong> 傳統瑞典菜。</li>
+            <li>建議 <strong>09:00 出門</strong>：<code>T-Centralen</code> 搭<strong>綠線北向 4 站</strong>至 <code>S:t Eriksplan</code>（7 分鐘＋走 3 分鐘）衝 <strong>🥐 麵包店 #3：Lillebrors Bageri</strong>（全城第一肉桂捲/豆蔻捲/Semla）。</li>
+            <li>搭綠線回 <code>T-Centralen</code> <strong>不出閘門</strong>打卡 4 座洞穴地鐵：<code>T-Centralen</code>（藍線月台）→ <strong>藍線 T11</strong> 1 站拍 <code>Rådhuset</code> → 同向再 4 站拍 <code>Solna Centrum</code> → 回 <code>T-Centralen</code> 轉 <strong>紅線 T14</strong> 2 站拍 <code>Stadion</code>（彩虹穹頂）。</li>
+            <li>自 <code>Stadion</code> 搭<strong>紅線 T14 南向直達 6 站</strong>至 <code>Zinkensdamm</code>（12 分鐘＋走 2 分鐘）吃 <strong>🥐 麵包店 #4：Svedjan Bageri</strong> → 逛 Södermalm 選物街 → 走 <strong>Monteliusvägen 懸崖步道</strong>看老城日落 → <strong>Fotografiska 攝影美術館</strong>。</li>
+            <li>晚餐吃百年啤酒館 <strong>Pelikan</strong>（⚠️ 今日遇 Melodifestivalen 總決賽務必先訂位）→ 走至 <code>Skanstull</code> / <code>Medborgarplatsen</code> 搭綠線北向回飯店。</li>
           </ul>
-          <div class="day-meta"><span><strong>住宿：</strong>斯德哥爾摩中央車站周邊 第 3 晚 ⏳</span></div>
+          <div class="day-meta"><span><strong>住宿：</strong>Nordic Light Hotel 第 3 晚 ✅</span></div>
         </article>
 
         <article class="day-card" data-cat="stockholm transit">
@@ -625,9 +851,9 @@
             <span class="badge-city">返程日</span>
           </div>
           <ul class="day-list">
-            <li>退房寄放行李 → 參觀 <strong>斯德哥爾摩市政廳（諾貝爾藍廳/金廳）</strong> 或順路逛 <strong>Hötorget 週日露天古董跳蚤市場</strong>。</li>
-            <li><strong>🥐 麵包店 #5：Fabrique</strong>（中央車站/老城分店）外帶石窯豆蔻捲與藍莓麵包上飛機當宵夜。</li>
-            <li><strong>14:30</strong> 領行李搭 Arlanda Express 抵 ARN（15:00 到機場辦 <strong>Global Blue 退稅</strong>）→ <strong>18:15 搭 TK1796 轉 TK24</strong> 返台。</li>
+            <li>飯店早餐後退房寄放行李 → 沿水岸<strong>步行 8 分鐘</strong>參觀 <strong>斯德哥爾摩市政廳（諾貝爾藍廳/金廳）</strong>；有空可搭綠線 1 站逛 <strong>Hötorget 週日古董跳蚤市場</strong>。</li>
+            <li><strong>🥐 麵包店 #5：Fabrique</strong>（中央車站大廳內分店）外帶石窯豆蔻捲與藍莓麵包上飛機當宵夜。</li>
+            <li><strong>14:30</strong> 回飯店領行李 → 出大門走 <strong>1 分鐘</strong>搭 Arlanda Express → <strong>15:00</strong> 抵 ARN T5 辦 <strong>Global Blue 退稅</strong> → <strong>18:15 搭 TK1796 轉 TK24</strong> 返台。</li>
           </ul>
           <div class="day-meta"><span><strong>住宿：</strong>機上</span></div>
         </article>
@@ -644,7 +870,7 @@
       </div>
     </section>
 
-    <!-- Section 4: Bakeries -->
+    <!-- Section 5: Bakeries -->
     <section>
       <div class="sec-head">
         <h2>🥐 斯德哥爾摩 5 間神級麵包店地圖</h2>
@@ -654,7 +880,7 @@
         <div class="bakery-card">
           <div>
             <div class="bakery-name">Vete-Katten <span class="bakery-day">3/6（六）</span></div>
-            <div class="bakery-info">Kungsgatan 55 · 中央車站走 5 分鐘</div>
+            <div class="bakery-info">Kungsgatan 55 · 中央車站/飯店走 5 分鐘</div>
             <div class="bakery-sig">招牌：公主蛋糕、肉桂捲、Semla</div>
           </div>
           <a href="https://maps.google.com/?q=Vete-Katten+Kungsgatan+55+Stockholm" target="_blank" rel="noopener">📍 開啟 Google Maps →</a>
@@ -662,7 +888,7 @@
         <div class="bakery-card">
           <div>
             <div class="bakery-name">Skeppsbro Bageri <span class="bakery-day">3/12（五）</span></div>
-            <div class="bakery-info">老城 Slussen 82 號渡輪碼頭旁</div>
+            <div class="bakery-info">紅/綠線 Slussen 走 4 分 · 82 號渡輪碼頭旁</div>
             <div class="bakery-sig">招牌：100% 有機石磨豆蔻捲、酸種麵包</div>
           </div>
           <a href="https://maps.google.com/?q=Skeppsbro+Bageri+Stockholm" target="_blank" rel="noopener">📍 開啟 Google Maps →</a>
@@ -670,7 +896,7 @@
         <div class="bakery-card">
           <div>
             <div class="bakery-name">Lillebrors Bageri ★ <span class="bakery-day">3/13（六）早</span></div>
-            <div class="bakery-info">Rörstrandsgatan 10 · 綠線 S:t Eriksplan 走 3 分</div>
+            <div class="bakery-info">Rörstrandsgatan 10 · 綠線北向 4 站 S:t Eriksplan 走 3 分</div>
             <div class="bakery-sig">招牌：全城第一豆蔻捲 / 肉桂捲 / Semla</div>
           </div>
           <a href="https://maps.google.com/?q=Lillebrors+Bageri+Stockholm" target="_blank" rel="noopener">📍 開啟 Google Maps →</a>
@@ -678,7 +904,7 @@
         <div class="bakery-card">
           <div>
             <div class="bakery-name">Svedjan Bageri ★ <span class="bakery-day">3/13（六）午</span></div>
-            <div class="bakery-info">Brännkyrkagatan 93 · Södermalm 區</div>
+            <div class="bakery-info">Brännkyrkagatan 93 · 紅線南向 Zinkensdamm 走 2 分</div>
             <div class="bakery-sig">招牌：雙冠軍豆蔻捲、焦糖可頌</div>
           </div>
           <a href="https://maps.google.com/?q=Svedjan+Bageri+Stockholm" target="_blank" rel="noopener">📍 開啟 Google Maps →</a>
@@ -686,7 +912,7 @@
         <div class="bakery-card">
           <div>
             <div class="bakery-name">Fabrique <span class="bakery-day">3/14（日）</span></div>
-            <div class="bakery-info">中央車站 / 老城多間分店</div>
+            <div class="bakery-info">中央車站大廳內 / 老城多間分店</div>
             <div class="bakery-sig">招牌：石窯藍莓捲、豆蔻捲（外帶上機）</div>
           </div>
           <a href="https://maps.google.com/?q=Fabrique+Stockholm" target="_blank" rel="noopener">📍 開啟 Google Maps →</a>
@@ -694,7 +920,7 @@
       </div>
     </section>
 
-    <!-- Section 5: Practical Tips -->
+    <!-- Section 6: Practical Tips -->
     <section>
       <div class="sec-head">
         <h2>🧭 北歐實戰錦囊</h2>
@@ -717,19 +943,20 @@
   </main>
 
   <footer>
-    2027 北極圈極光 × 斯德哥爾摩雙人旅遊計畫（V4）· 可直接透過瀏覽器開啟或列印存成 PDF 離線攜帶
+    2027 北極圈極光 × 斯德哥爾摩雙人旅遊計畫（V4 定案版）· 可直接透過瀏覽器開啟或列印存成 PDF 離線攜帶
   </footer>
 
   <script>
+    /* 1. Nordic Route Map */
     const nodes = [
       { id: 'narvik', x: 100, y: 72, label: '挪威 Narvik', sub: '3/9 (1晚) ✅', color: '#34d399',
         detail: '<strong>挪威・納爾維克（3/9）</strong>：10:37 自 Abisko Östra 搭 SJ 94（車廂 14 座位 105+107）12:43 抵達。搭 Narvikfjellet 纜車看峽灣日落、吃海鮮、入住 <strong>Narvik Hotel Wivel</strong>（含手作早餐 ✅）；3/10 上午逛戰爭博物館。' },
       { id: 'abisko', x: 230, y: 72, label: 'Abisko ★新月', sub: '3/7–3/8 (2晚) ✅', color: '#34d399',
         detail: '<strong>瑞典・阿比斯庫（3/7–3/8）</strong>：3/7 抵 Turiststation 宿 <strong>STF ✅</strong>。3/8 新月正當天：搬至 <strong>Winterday Hostel ✅</strong> → 14:00 狗拉雪橇 ✅ → 17:30 <strong>Aurora Sky Station 極光晚餐 ✅</strong>。' },
       { id: 'kiruna', x: 360, y: 72, label: 'Kiruna 冰旅館', sub: '3/10 (1晚) ✅', color: '#34d399',
-        detail: '<strong>基律納・ICEHOTEL（3/10）</strong>：14:48 搭 SJ 93 自 Narvik 直達 Kiruna（17:48 抵）→ 接駁車進 <strong>ICEHOTEL 冰房 ✅</strong>＋餐廳 Ice Menu✅。3/11 上午參觀冰雕房 → 15:40 搭 Norwegian 飛 ARN ✅。' },
-      { id: 'arn', x: 290, y: 184, label: '斯德哥爾摩 ARN', sub: '3/6 · 3/11–14 (3晚)', color: '#fbbf24',
-        detail: '<strong>斯德哥爾摩（3/6 快閃 ＋ 3/11–3/14 連住 3 晚）</strong>：3/6 抵 ARN 後轉 18:12 SJ 94 夜車 ✅。3/11 17:20 飛回市區，用 SL 72hr 票玩瓦薩博物館、82 號渡輪、洞穴地鐵與 5 間神級麵包店；3/14 18:15 搭機返台。' },
+        detail: '<strong>基律納・ICEHOTEL（3/10）</strong>：14:48 搭 SJ 93 自 Narvik 直達 Kiruna（17:48 抵）→ 接駁車進 <strong>ICEHOTEL 冰房 ✅</strong>＋餐廳 Ice Menu ✅。3/11 上午參觀冰雕房 → 15:40 搭 Norwegian 飛 ARN ✅。' },
+      { id: 'arn', x: 290, y: 184, label: '斯德哥爾摩 ARN', sub: '3/11–14 (3晚) ✅', color: '#34d399',
+        detail: '<strong>斯德哥爾摩（Nordic Light Hotel 連住 3 晚 ✅）</strong>：3/6 抵 ARN 後轉 18:12 SJ 94 夜車 ✅。3/11 17:20 飛回市區入住北歐之光（特大雙人床含早），用 SL 72hr 票玩瓦薩博物館、82 號渡輪、洞穴地鐵與 5 間神級麵包店；3/14 18:15 搭機返台。' },
       { id: 'ist', x: 450, y: 184, label: '伊斯坦堡 IST', sub: '轉機 2~2.5h ✅', color: '#34d399',
         detail: '<strong>伊斯坦堡轉機（土航一本票 ✅）</strong>：走高加索北線不飛伊朗。去程 3/6 轉機 2h30m；回程 3/14 晚轉機 2h00m。' },
       { id: 'tpe', x: 600, y: 185, label: '桃園 TPE', sub: '3/5去 · 3/15回', color: '#38bdf8',
@@ -738,7 +965,7 @@
         detail: '<strong>台南高鐵站</strong>：2027/2/4（四）00:00 準時開搶 3/5 北上高鐵對號座（推薦 16:48 0664 次或 17:13 0666 次）。' }
     ];
 
-    let activeId = 'abisko';
+    let activeId = 'arn';
     function renderNodes() {
       const g = document.getElementById('svg-nodes');
       g.innerHTML = nodes.map(n => {
@@ -752,20 +979,77 @@
           </g>
         `;
       }).join('');
-      const cur = nodes.find(n => n.id === activeId);
-      document.getElementById('map-detail').innerHTML = cur.detail;
+      document.getElementById('map-detail').innerHTML = nodes.find(n => n.id === activeId).detail;
     }
     function selectNode(id) { activeId = id; renderNodes(); }
 
+    /* 2. Stockholm City Transit Interactive Map */
+    const sthlmNodes = [
+      { id: 'hotel', x: 365, y: 175, label: '🏨 Nordic Light Hotel', sub: 'T-Centralen · 基地', color: '#fbbf24', days: ['all','d11','d12','d13','d14'], r: 11,
+        detail: '<strong>🏨 Nordic Light Hotel（Vasaplan 7）✅</strong>：Arlanda Express 南出口<strong>走 1 分鐘</strong>即達，走 <strong>2 分鐘</strong>進 <code>T-Centralen</code>（紅/綠/藍三線交會）。週四 3/11 & 週五 3/12 16:00–19:00 大廳 <strong>Lykke 酒吧有 10 SEK 生蠔</strong>！ <a href="https://maps.google.com/?q=Nordic+Light+Hotel+Stockholm" target="_blank">📍 Google Maps</a>' },
+      { id: 'hotorget', x: 355, y: 110, label: '🥐 Vete-Katten / 魚湯', sub: 'Hötorget (3/6, 3/14)', color: '#22c55e', days: ['all','d14'],
+        detail: '<strong>Hötorget 區（步行 5–9 分 / 綠線北向 1 站）</strong>：3/6 抵達順路吃百年麵包店 <strong>Vete-Katten</strong>（走 5 分）與 <strong>Kajsas Fisk</strong> 魚湯（走 9 分）；3/14 週日上午有露天古董跳蚤市場。' },
+      { id: 'lillebrors', x: 245, y: 65, label: '🥐 Lillebrors 冠軍麵包', sub: '綠線 S:t Eriksplan (3/13早)', color: '#22c55e', days: ['all','d13'],
+        detail: '<strong>🥐 Lillebrors Bageri（3/13 週六 09:00 出發）</strong>：<code>T-Centralen</code> 搭<strong>綠線北向 4 站</strong>至 <code>S:t Eriksplan</code>（7 分鐘），出站走 <strong>3 分鐘</strong>。全城第一豆蔻捲/肉桂捲/Semla！ <a href="https://maps.google.com/?q=Lillebrors+Bageri+Stockholm" target="_blank">📍 Google Maps</a>' },
+      { id: 'solna', x: 105, y: 70, label: '🎨 Solna Centrum', sub: '藍線 T11 5站 (赤紅洞穴)', color: '#3b82f6', days: ['all','d13'],
+        detail: '<strong>🎨 洞穴藝術地鐵（3/13 上午不出站拍完）</strong>：從 <code>T-Centralen</code> 藍線月台搭 <strong>T11（往 Akalla）</strong> 1 站拍 <code>Rådhuset</code>，同向再 4 站拍 <code>Solna Centrum</code> 赤紅森林洞穴，全程免費不出閘門。' },
+      { id: 'radhuset', x: 215, y: 155, label: '🎨 Rådhuset', sub: '藍線 1站 (原始岩洞)', color: '#3b82f6', days: ['all','d13'],
+        detail: '<strong>🎨 Rådhuset（藍線 T10/T11 往西北 1 站，車程 2 分鐘）</strong>：著名赭紅色原始岩洞手扶梯，拍完直接原月台續搭 T11 往 Solna Centrum。' },
+      { id: 'stadion', x: 555, y: 72, label: '🌈 Stadion 彩虹地鐵', sub: '紅線 T14 北向 2站', color: '#ef4444', days: ['all','d13'],
+        detail: '<strong>🌈 Stadion（紅線 T14 往 Mörby centrum 2 站，車程 4 分鐘）</strong>：經典藍天彩虹穹頂！拍完直接搭<strong>紅線 T14 南向 6 站</strong>免轉車直達 <code>Zinkensdamm</code> 吃 Svedjan 麵包店。' },
+      { id: 'ostermalm', x: 545, y: 155, label: '🦐 Östermalms 紅磚市場', sub: 'Tram 7 Nybroplan (3/12午)', color: '#94a3b8', days: ['all','d12'],
+        detail: '<strong>🦐 Östermalms Saluhall（3/12 下午）</strong>：從瓦薩博物館搭 <strong>Tram 7 輕軌（往 T-Centralen）3 站</strong>至 <code>Nybroplan</code>（6 分鐘），走 5 分鐘即達。吃開放式蝦仁三明治，逛完步行經 NK 百貨 17 分鐘回飯店。' },
+      { id: 'vasa', x: 655, y: 225, label: '🚢 瓦薩沉船博物館', sub: 'SL 82 渡輪 (3/12早)', color: '#06b6d4', days: ['all','d12'],
+        detail: '<strong>🚢 瓦薩博物館（3/12 上午）</strong>：在 <code>Slussen</code> 搭 <strong>SL 82 號渡輪</strong>（刷 SL 72h 票免費，航程 8 分鐘）至 <code>Allmänna gränd</code>，步行 10 分鐘（或轉 Tram 7 一站）即達。 <a href="https://maps.google.com/?q=Vasa+Museum+Stockholm" target="_blank">📍 Google Maps</a>' },
+      { id: 'stadshuset', x: 250, y: 225, label: '🏛️ 斯德哥爾摩市政廳', sub: '飯店步行 8 分 (3/14早)', color: '#a78bfa', days: ['all','d14'],
+        detail: '<strong>🏛️ 斯德哥爾摩市政廳（3/14 上午）</strong>：退房寄放行李後，從 Nordic Light Hotel 沿水岸<strong>步行 8 分鐘</strong>即達（免搭車），參觀諾貝爾晚宴藍廳與金廳。' },
+      { id: 'gamlastan', x: 375, y: 245, label: '🏰 老城 / Tradition', sub: '紅綠線南向 1站 (3/11晚)', color: '#22c55e', days: ['all','d11'],
+        detail: '<strong>🏰 老城區 Gamla Stan & Tradition 餐廳（3/11 晚餐）</strong>：<code>T-Centralen</code> 搭<strong>紅/綠線南向 1 站</strong>（2 分鐘）出站走 6 分鐘。3/11 晚約 18:45 啟用 SL 72h 票剛剛好！' },
+      { id: 'slussen', x: 405, y: 292, label: '⚓ Slussen / Skeppsbro', sub: '紅綠線南向 2站 (3/12早)', color: '#06b6d4', days: ['all','d12'],
+        detail: '<strong>⚓ Slussen 渡輪碼頭 & 🥐 Skeppsbro Bageri（3/12 早）</strong>：<code>T-Centralen</code> 搭<strong>紅/綠線南向 2 站</strong>（4 分鐘），往海邊走 4 分鐘買有機豆蔻捲，直接上 82 號渡輪！' },
+      { id: 'svedjan', x: 220, y: 335, label: '🥐 Svedjan 雙冠軍麵包', sub: '紅線 Zinkensdamm (3/13午)', color: '#ef4444', days: ['all','d13'],
+        detail: '<strong>🥐 Svedjan Bageri（3/13 下午）</strong>：從 Stadion 搭<strong>紅線 T14 南向 6 站</strong>直達 <code>Zinkensdamm</code>（12 分鐘），出站走 <strong>2 分鐘</strong>。吃完沿 Södermalm 往北走 10 分鐘接懸崖步道！ <a href="https://maps.google.com/?q=Svedjan+Bageri+Stockholm" target="_blank">📍 Google Maps</a>' },
+      { id: 'montelius', x: 315, y: 298, label: '🌅 Monteliusvägen 懸崖', sub: 'Svedjan 步行 10 分', color: '#fbbf24', days: ['all','d13'],
+        detail: '<strong>🌅 Monteliusvägen 懸崖步道（3/13 傍晚，免費）</strong>：俯瞰斯德哥爾摩市政廳與老城日落封神視角！走完往東穿過 Slussen 步行 15 分鐘抵 Fotografiska。' },
+      { id: 'foto', x: 575, y: 312, label: '📸 Fotografiska 攝影館', sub: 'Slussen 走 12 分 (3/13傍晚)', color: '#fbbf24', days: ['all','d13'],
+        detail: '<strong>📸 Fotografiska 攝影美術館（3/13 傍晚）</strong>：從懸崖步道/Slussen 沿港邊步行 12–15 分鐘（或 Slussen 搭公車 2/3 號 1 站），開到深夜且頂樓景觀超美。' },
+      { id: 'medborg', x: 475, y: 348, label: '🍖 肉丸 / 🍺 Pelikan', sub: '綠線 Medborgarplatsen (3/12,13晚)', color: '#22c55e', days: ['all','d12','d13'],
+        detail: '<strong>Södermalm 晚餐熱區（綠線南向 3 站，6 分鐘）</strong>：3/12 晚吃 <strong>Meatballs for the People</strong>（出站走 5 分）；3/13 晚吃百年啤酒館 <strong>Pelikan</strong>（從 Fotografiska 走 12 分，飯後從 Skanstull/Medborgarplatsen 搭綠線北向直回飯店）。' }
+    ];
+
+    let activeSthlmId = 'hotel';
+    let sthlmDay = 'all';
+    function renderSthlm() {
+      const g = document.getElementById('sthlm-nodes');
+      g.innerHTML = sthlmNodes.map(n => {
+        const isVis = sthlmDay === 'all' || n.days.includes(sthlmDay);
+        const isAct = n.id === activeSthlmId;
+        const r = n.r || 8;
+        const op = isVis ? 1 : 0.22;
+        return `
+          <g onclick="selectSthlm('${n.id}')" style="cursor:pointer;opacity:${op};transition:0.2s">
+            ${isAct ? `<circle cx="${n.x}" cy="${n.y}" r="${r + 6}" fill="none" stroke="${n.color}" stroke-width="2.2" opacity="0.65"/>` : ''}
+            <circle cx="${n.x}" cy="${n.y}" r="${isAct ? r + 2 : r}" fill="${n.color}" stroke="var(--bg)" stroke-width="2"/>
+            <text x="${n.x}" y="${n.y - (r + 6)}" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">${n.label}</text>
+            <text x="${n.x}" y="${n.y + (r + 13)}" text-anchor="middle" fill="var(--muted)" font-size="10">${n.sub}</text>
+          </g>
+        `;
+      }).join('');
+      document.getElementById('sthlm-detail').innerHTML = sthlmNodes.find(n => n.id === activeSthlmId).detail;
+    }
+    function selectSthlm(id) { activeSthlmId = id; renderSthlm(); }
+    function filterSthlm(day, btn) {
+      sthlmDay = day;
+      document.querySelectorAll('#sthlm-tabs .tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      renderSthlm();
+    }
+
     function filterDays(cat, btn) {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('section:nth-of-type(4) .tab').forEach(t => t.classList.remove('active'));
       btn.classList.add('active');
       document.querySelectorAll('.day-card').forEach(card => {
-        if (cat === 'all' || card.dataset.cat.includes(cat)) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
-        }
+        card.style.display = (cat === 'all' || card.dataset.cat.includes(cat)) ? 'block' : 'none';
       });
     }
 
@@ -777,6 +1061,7 @@
     }
 
     renderNodes();
+    renderSthlm();
   </script>
 </body>
 </html>
